@@ -13,7 +13,7 @@ Route::get('/', function () {
 
     return response()->json([
         'success' => true,
-        'message' => 'Listado de rutas',
+        'message' => 'Listado endpoints',
         'data' => $rutasApi
     ], 200);
 });
