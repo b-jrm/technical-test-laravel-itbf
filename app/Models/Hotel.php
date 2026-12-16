@@ -14,6 +14,7 @@ class Hotel extends Model
     protected $fillable = [
         'razon_social',
         'correo_electronico',
+        'telefono',
         'direccion_fiscal',
         'ciudad_id',
         'responsabilidad_fiscal_id',

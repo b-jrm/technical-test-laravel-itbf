@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ActividadEconomica extends Model
 {
     protected $table = "actividades_economicas";
-    protected $primaryKey = 'actividad_economica_id';
+    protected $primaryKey = 'ciiu_id';
 
     protected $fillable = [
         'codigo',

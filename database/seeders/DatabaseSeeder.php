@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
             'tipos',
             'tipos_acomodaciones',
             // 'habitaciones',
+            'users',
         ]);
 
         $this->call([
@@ -36,22 +38,19 @@ class DatabaseSeeder extends Seeder
             AcomodacionSeeder::class,
             TipoSeeder::class,
             TipoAcomodacionSeeder::class,
+            UserSeeder::class,
         ]);
     }
     
     function truncateTable(array $tables){
 
-        // Desactiva la revisión de llaves foraneas
-    	DB::statement('SET FOREIGN_KEY_CHECKS = 0;');
-
     	foreach ($tables as $table) {
-    		// Vaciar la tabla de los registros que tenga
-    		DB::table($table)->truncate();
-            // Schema::dropIfExists($table);
-    	}
+    	    DB::statement("ALTER TABLE {$table} DISABLE TRIGGER ALL;");
+    		
+            DB::table($table)->truncate();
 
-    	// Activa la revisión de llaves foraneas
-    	DB::statement('SET FOREIGN_KEY_CHECKS = 1;');
+    	    DB::statement("ALTER TABLE {$table} ENABLE TRIGGER ALL;");
+    	}
 
     }
 }

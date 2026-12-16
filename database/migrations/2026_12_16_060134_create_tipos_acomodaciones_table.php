@@ -13,20 +13,20 @@ return new class extends Migration
     {
         Schema::create('tipos_acomodaciones', function (Blueprint $table) {
             $table->bigIncrements('tipo_acomodacion_id');
-            // $table->unsignedBigInteger('tipo_id');
-            // $table->foreign('tipo_id')->references('tipo_id')->on('tipos')->noActionOnUpdate();
-            // $table->unsignedBigInteger('acomodacion_id');
-            // $table->foreign('acomodacion_id')->references('acomodacion_id')->on('acomodaciones')->noActionOnUpdate();
+            $table->unsignedBigInteger('tipo_id');
+            $table->foreign('tipo_id')->references('tipo_id')->on('tipos')->noActionOnUpdate();
+            $table->unsignedBigInteger('acomodacion_id');
+            $table->foreign('acomodacion_id')->references('acomodacion_id')->on('acomodaciones')->noActionOnUpdate();
 
-            $table->foreignId('tipo_id')
-                ->constrained('tipos', 'tipo_id')
-                ->cascadeOnDelete();
+            // $table->foreignId('tipo_id')
+            //     ->constrained('tipos', 'tipo_id')
+            //     ->cascadeOnDelete();
 
-            $table->foreignId('acomodacion_id')
-                ->constrained('acomodaciones', 'acomodacion_id')
-                ->cascadeOnDelete();
+            // $table->foreignId('acomodacion_id')
+            //     ->constrained('acomodaciones', 'acomodacion_id')
+            //     ->cascadeOnDelete();
 
-            $table->primary(['tipo_id', 'acomodacion_id']);
+            // $table->primary(['tipo_id', 'acomodacion_id']);
 
         });
     }

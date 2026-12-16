@@ -15,6 +15,7 @@ return new class extends Migration
             $table->bigIncrements('hotel_id');
             $table->string('razon_social', 150);
             $table->string('correo_electronico', 150);
+            $table->string('telefono', 15);
             $table->string('direccion_fiscal', 150);
             $table->unsignedBigInteger('ciudad_id');
             $table->foreign('ciudad_id')->references('ciudad_id')->on('ciudades')->noActionOnUpdate();

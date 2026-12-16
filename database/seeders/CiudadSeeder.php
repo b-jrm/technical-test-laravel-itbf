@@ -19,29 +19,37 @@ class CiudadSeeder extends Seeder
         $colombia = Pais::where('nombre', 'Colombia')->firstOrFail();
 
         // Consulta DIVIPOLA - DANE
-        $response = Http::timeout(60)
-            ->get('https://www.datos.gov.co/resource/gdxc-w37w.json', [
-                '$limit' => 100,
-                '$order' => 'nom_mpio',
-            ]);
+        // $response = Http::timeout(60)
+        //     ->get('https://www.datos.gov.co/resource/gdxc-w37w.json', [
+        //         '$limit' => 100,
+        //         '$order' => 'nom_mpio',
+        //     ]);
 
-        $response->throw();
+        // $response->throw();
 
-        $municipios = $response->json();
+        // $municipios = $response->json();
+
+        $municipios = [
+            [ 'nom_mpio' => 'BOGOTÁ D.C' ],
+            [ 'nom_mpio' => 'MEDELLÍN' ],
+            [ 'nom_mpio' => 'BUCARAMANGA' ],
+            [ 'nom_mpio' => 'BOLÍVAR' ],
+            [ 'nom_mpio' => 'IBAGUE' ],
+        ];
 
         foreach ($municipios as $item) {
 
-            $tipo = mb_strtolower(trim($item['tipo_municipio'] ?? ''));
+            // $tipo = mb_strtolower(trim($item['tipo_municipio'] ?? ''));
 
-            if (!in_array($tipo, ['municipio', 'isla'])) continue;
+            // if (!in_array($tipo, ['municipio', 'isla'])) continue;
 
-            $nombre = trim($item['nom_mpio']);
+            // $nombre = trim($item['nom_mpio']);
 
-            if (empty($nombre)) continue;
+            // if (empty($nombre)) continue;
 
             Ciudad::updateOrCreate(
                 [
-                    'nombre' => $nombre,
+                    'nombre' => $item['nom_mpio'],
                     'pais_id' => $colombia->pais_id,
                 ],
                 [
