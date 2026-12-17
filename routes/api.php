@@ -61,9 +61,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/hoteles', [HotelController::class, 'index']);
     Route::post('/hotel', [HotelController::class, 'store']);
-    Route::get('/hotel/{id}', [HotelController::class, 'filter']);
-    Route::put('/hotel/{id}', [HotelController::class, 'update']);
-    Route::delete('/hotel/{id}', [HotelController::class, 'destroy']);
+    Route::get('/hoteles/{id}', [HotelController::class, 'filter']);
+    Route::put('/hoteles/{id}', [HotelController::class, 'update']);
+    Route::delete('/hoteles/{id}', [HotelController::class, 'destroy']);
 
 });
 
