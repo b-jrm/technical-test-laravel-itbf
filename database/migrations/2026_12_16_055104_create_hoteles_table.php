@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('correo_electronico', 150);
             $table->string('telefono', 15);
             $table->string('direccion_fiscal', 150);
+            $table->integer('capacidad_maxima');
             $table->unsignedBigInteger('ciudad_id');
             $table->foreign('ciudad_id')->references('ciudad_id')->on('ciudades')->noActionOnUpdate();
             $table->unsignedBigInteger('responsabilidad_fiscal_id')->nullable();

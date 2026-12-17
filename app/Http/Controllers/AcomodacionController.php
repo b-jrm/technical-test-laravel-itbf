@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Acomodacion;
+use App\Models\TipoAcomodacion;
 
 class AcomodacionController extends Controller
 {
     public function index()
     {
 
-        $acomodaciones = Acomodacion::where('activo', true)->orderBy('nombre', 'ASC')->get();
+        $acomodaciones = Acomodacion::select("acomodacion_id AS id", "nombre")->where('activo', true)->orderBy('nombre', 'ASC')->get();
 
         return response()->json([
             'success' => true,
@@ -24,7 +25,7 @@ class AcomodacionController extends Controller
     public function filter($id)
     {
 
-        $acomodacion = Acomodacion::where('activo', true)
+        $acomodacion = Acomodacion::select("acomodacion_id AS id", "nombre")->where('activo', true)
                     ->where("acomodacion_id", $id)
                     ->first();
 
@@ -42,4 +43,37 @@ class AcomodacionController extends Controller
         ], 200);
 
     }
+
+    public function filterByType($id)
+    {
+
+        $acomodaciones = $data = TipoAcomodacion::with([
+                            'tipo',
+                            'acomodacion'
+                        ])->where("tipo_id", $id)
+                            ->get();
+
+        if (!$acomodaciones) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Acomodaciones no encontrado'
+            ], 404);
+        }
+
+        $objAcomodaciones = [];
+        foreach($acomodaciones as $aco){
+            array_push($objAcomodaciones, [
+                'id' => $aco->acomodacion->acomodacion_id,
+                'nombre' => $aco->acomodacion->nombre
+            ]);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Acomodaciones encontrado',
+            'data' => $objAcomodaciones
+        ], 200);
+
+    }
+
 }

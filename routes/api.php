@@ -36,7 +36,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/paises', [PaisController::class, 'index']);
 
-    Route::get('/ciudades/{pais_id}', [CiudadController::class, 'filter']);
+    Route::get('/ciudades/{pais_id}', [CiudadController::class, 'index']);
 
     Route::get('/responsabilidades_fiscales', [ResponsabilidadFiscalController::class, 'index']);
     Route::get('/responsabilidad_fiscal/{id}', [ResponsabilidadFiscalController::class, 'filter']);
@@ -52,9 +52,12 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/acomodaciones', [AcomodacionController::class, 'index']);
     Route::get('/acomodacion/{id}', [AcomodacionController::class, 'filter']);
+    Route::get('/acomodaciones_por_tipo/{id}', [AcomodacionController::class, 'filterByType']);
 
     Route::get('/habitaciones/{hotel_id?}', [HabitacionController::class, 'index']);
     Route::get('/habitacion/{id}', [HabitacionController::class, 'filter']);
+    Route::post('/habitacion/{id}', [HabitacionController::class, 'store']);
+    Route::post('/habitacion/procesar/{id}', [HabitacionController::class, 'update']);
 
     Route::get('/hoteles', [HotelController::class, 'index']);
     Route::post('/hotel', [HotelController::class, 'store']);

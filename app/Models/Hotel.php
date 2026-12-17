@@ -16,6 +16,7 @@ class Hotel extends Model
         'correo_electronico',
         'telefono',
         'direccion_fiscal',
+        'capacidad_maxima',
         'ciudad_id',
         'responsabilidad_fiscal_id',
         'ciiu_id',

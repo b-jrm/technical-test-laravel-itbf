@@ -11,7 +11,7 @@ class TipoController extends Controller
     public function index()
     {
 
-        $tipos = Tipo::where('activo', true)->orderBy('nombre', 'ASC')->get();
+        $tipos = Tipo::select("tipo_id AS id", "nombre")->where('activo', true)->orderBy('nombre', 'ASC')->get();
 
         return response()->json([
             'success' => true,

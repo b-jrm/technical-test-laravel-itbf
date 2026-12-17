@@ -15,7 +15,7 @@ return new class extends Migration
             $table->bigIncrements('habitacion_id');
             $table->unsignedBigInteger('hotel_id');
             $table->foreign('hotel_id')->references('hotel_id')->on('hoteles')->noActionOnUpdate();
-            $table->string('numero', 150);
+            $table->string('cantidad', 150);
             $table->unsignedBigInteger('tipo_acomodacion_id');
             $table->foreign('tipo_acomodacion_id')->references('tipo_acomodacion_id')->on('tipos_acomodaciones')->noActionOnUpdate();
             $table->boolean('activo')->default(true);

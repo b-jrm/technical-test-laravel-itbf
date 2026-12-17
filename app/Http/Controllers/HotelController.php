@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 use App\Models\Hotel;
 
@@ -12,7 +13,16 @@ class HotelController extends Controller
     public function index(Request $request)
     {
 
-        $hoteles = Hotel::where('activo', true)->orderBy('razon_social', 'ASC')->get();
+        $hoteles = Hotel::with(['ciudad.pais'])
+                    ->where('activo', true)
+                    ->orderBy('razon_social', 'ASC')
+                    ->get();
+
+        if( $hoteles ){
+            foreach($hoteles as $key => $hotel){
+                $hotel->pais_id = $hotel->ciudad->pais_id;
+            }
+        }
 
         return response()->json([
             'success' => true,
@@ -47,6 +57,7 @@ class HotelController extends Controller
             'correo_electronico' => 'required|string|max:150',
             'telefono' => 'required|string|max:15',
             'direccion_fiscal' => 'required|string|max:150',
+            'capacidad_maxima' => 'required|numeric|max:3',
             'ciudad_id' => 'required|numeric',
             'responsabilidad_fiscal_id' => 'nullable|numeric',
             'ciiu_id' => 'nullable|numeric',
@@ -62,22 +73,23 @@ class HotelController extends Controller
             ], 422);
         }
 
-        $sucursal = Hotel::create([
+        $hotel = Hotel::create([
             'razon_social' => $request->razon_social,
             'correo_electronico' => $request->correo_electronico,
             'telefono' => $request->telefono,
             'direccion_fiscal' => $request->direccion_fiscal,
+            'capacidad_maxima' => $request->capacidad_maxima,
             'ciudad_id' => $request->ciudad_id,
-            'responsabilidad_fiscal_id' => $request->responsabilidad_fiscal_id,
-            'ciiu_id' => $request->ciiu_id,
-            'regimen_tributario_id' => $request->regimen_tributario_id,
-            'registro_nacional_turismo' => $request->registro_nacional_turismo
+            'responsabilidad_fiscal_id' => $request->responsabilidad_fiscal_id > 0 ? $request->responsabilidad_fiscal_id : null,
+            'ciiu_id' => $request->ciiu_id > 0 ? $request->ciiu_id : null,
+            'regimen_tributario_id' => $request->regimen_tributario_id > 0 ? $request->regimen_tributario_id : null,
+            'registro_nacional_turismo' => $request->registro_nacional_turismo ?? ''
         ]);
 
         return response()->json([
             'success' => true,
             'message' => 'Hotel creado correctamente',
-            'data' => $sucursal
+            'data' => $hotel
         ], 201);
         
     }
@@ -98,6 +110,7 @@ class HotelController extends Controller
             'correo_electronico' => 'required|string|max:150',
             'telefono' => 'required|string|max:15',
             'direccion_fiscal' => 'required|string|max:150',
+            'capacidad_maxima' => 'required|numeric|max:3',
             'ciudad_id' => 'required|numeric',
             'responsabilidad_fiscal_id' => 'nullable|numeric',
             'ciiu_id' => 'nullable|numeric',
@@ -118,6 +131,7 @@ class HotelController extends Controller
             'correo_electronico' => $request->correo_electronico,
             'telefono' => $request->telefono,
             'direccion_fiscal' => $request->direccion_fiscal,
+            'capacidad_maxima' => $request->capacidad_maxima,
             'ciudad_id' => $request->ciudad_id,
             'responsabilidad_fiscal_id' => $request->responsabilidad_fiscal_id,
             'ciiu_id' => $request->ciiu_id,

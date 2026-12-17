@@ -21,4 +21,26 @@ class CiudadController extends Controller
         ], 200);
 
     }
+
+    public function filter($id)
+    {
+
+        $ciudad = Ciudad::where('activo', true)
+                                    ->where("pais_id", $id)
+                                    ->first();
+
+        if (!$ciudad) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Ciudad no encontrada'
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Ciudad encontrada',
+            'data' => $ciudad
+        ], 200);
+
+    }
 }

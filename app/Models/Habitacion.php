@@ -12,7 +12,7 @@ class Habitacion extends Model
 
     protected $fillable = [
         'hotel_id',
-        'numero',
+        'cantidad',
         'tipo_acomodacion_id',
         'activo',
     ];
