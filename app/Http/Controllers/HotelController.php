@@ -57,7 +57,7 @@ class HotelController extends Controller
             'correo_electronico' => 'required|string|max:150',
             'telefono' => 'required|string|max:15',
             'direccion_fiscal' => 'required|string|max:150',
-            'capacidad_maxima' => 'required|numeric|max:3',
+            'capacidad_maxima' => 'required|integer|min:1|max:999',
             'ciudad_id' => 'required|numeric',
             'responsabilidad_fiscal_id' => 'nullable|numeric',
             'ciiu_id' => 'nullable|numeric',
@@ -68,7 +68,7 @@ class HotelController extends Controller
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Error de validación.',
+                'message' => 'Error de validación',
                 'errors' => $validator->errors()
             ], 422);
         }
@@ -110,7 +110,7 @@ class HotelController extends Controller
             'correo_electronico' => 'required|string|max:150',
             'telefono' => 'required|string|max:15',
             'direccion_fiscal' => 'required|string|max:150',
-            'capacidad_maxima' => 'required|numeric|max:3',
+            'capacidad_maxima' => 'required|integer|min:1|max:999',
             'ciudad_id' => 'required|numeric',
             'responsabilidad_fiscal_id' => 'nullable|numeric',
             'ciiu_id' => 'nullable|numeric',
@@ -121,7 +121,7 @@ class HotelController extends Controller
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Error de validación.',
+                'message' => 'Error de validación',
                 'errors' => $validator->errors()
             ], 422);
         }

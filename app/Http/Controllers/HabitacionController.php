@@ -16,9 +16,7 @@ class HabitacionController extends Controller
         $habitaciones = Habitacion::where('activo', true)
                             ->when($hotel_id !== null, function ($query) use ($hotel_id) {
                                 $query->where('hotel_id', $hotel_id);
-                            })
-                            ->orderBy('numero', 'ASC')
-                            ->get();
+                            })->get();
 
         return response()->json([
             'success' => true,
